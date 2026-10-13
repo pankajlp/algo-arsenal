@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Algo Arsenal</title>
+  <meta name="description" content="Learn DSA like a game: every pattern is a weapon, every problem a mission. Learn how to THINK, not what to memorize." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>" />
+  <script>
+    // Apply the saved theme before first paint (no flash).
+    try { const t = localStorage.getItem('aa-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=17" />
+</head>
+<body>
+  <a class="skip" href="#app">Skip to content</a>
+  <div class="shell">
+    <aside class="side" aria-label="Main navigation">
+      <a class="logo" href="#/"><span class="logo-mark">🎯</span><span>Algo Arsenal</span></a>
+      <button class="search-btn" type="button" data-open-palette>
+        <span>🔍 Search</span><kbd>⌘K</kbd>
+      </button>
+      <nav class="side-nav">
+        <div class="side-group">Learn</div>
+        <a href="#/" data-r="">🏠 <span>Home</span></a>
+        <a href="#/mindset" data-r="mindset">🧠 <span>Mindset</span></a>
+        <a href="#/arsenal" data-r="arsenal">🗡️ <span>Arsenal</span></a>
+        <div class="side-group">Practice</div>
+        <a href="#/missions" data-r="missions">🎮 <span>Missions</span></a>
+        <a href="#/trainer" data-r="trainer">⚡ <span>Signal Trainer</span></a>
+        <a href="#/decoder" data-r="decoder">🔬 <span>Decoder</span></a>
+      </nav>
+      <div id="side-progress" class="side-progress"></div>
+      <div class="theme-block">
+        <div class="side-group">Appearance</div>
+        <div class="theme-seg" data-theme-seg></div>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <a class="logo mobile-only" href="#/"><span class="logo-mark">🎯</span><span>Algo Arsenal</span></a>
+        <nav id="crumbs" class="crumbs-bar desktop-only" aria-label="Breadcrumb"></nav>
+        <span class="grow"></span>
+        <button class="icon-btn" type="button" data-open-palette aria-label="Search">🔍</button>
+        <div id="xp" class="xp"></div>
+        <div class="theme-wrap">
+          <button class="icon-btn" type="button" data-theme-menu aria-haspopup="true" aria-expanded="false"></button>
+          <div class="theme-pop" hidden>
+            <div class="theme-pop-h">Appearance</div>
+            <div class="theme-seg vertical" data-theme-seg></div>
+          </div>
+        </div>
+      </header>
+      <main id="app" tabindex="-1"></main>
+      <footer class="foot">Learn the signals, pick the weapon, run the plan. Problems link to LeetCode.</footer>
+    </div>
+  </div>
+
+  <nav class="tabbar" aria-label="Main navigation">
+    <a href="#/" data-r="">🏠<span>Home</span></a>
+    <a href="#/mindset" data-r="mindset">🧠<span>Mindset</span></a>
+    <a href="#/arsenal" data-r="arsenal">🗡️<span>Arsenal</span></a>
+    <a href="#/missions" data-r="missions">🎮<span>Missions</span></a>
+    <a href="#/trainer" data-r="trainer">⚡<span>Train</span></a>
+    <a href="#/decoder" data-r="decoder">🔬<span>Decode</span></a>
+  </nav>
+
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+
+  <script src="js/util.js?v=17"></script>
+  <script src="js/data/weapons.js?v=17"></script>
+  <script src="js/data/missions.js?v=17"></script>
+  <script src="js/data/missions-2.js?v=17"></script>
+  <script src="js/data/missions-3.js?v=17"></script>
+  <script src="js/data/trainer.js?v=17"></script>
+  <script src="js/viz.js?v=17"></script>
+  <script src="js/shell.js?v=17"></script>
+  <script src="js/app.js?v=17"></script>
+</body>
+</html>
