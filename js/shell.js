@@ -102,13 +102,14 @@
   const PAGES = [
     ['🏠', 'Home', 'Your dashboard', '#/'], ['🧠', 'Mindset', 'Battle Plan, constraints, weapon chooser', '#/mindset'],
     ['🗡️', 'Arsenal', 'All weapons', '#/arsenal'], ['🎮', 'Missions', 'LeetCode problems, step by step', '#/missions'],
-    ['⚡', 'Signal Trainer', 'Spot the weapon in seconds', '#/trainer'], ['🔬', 'Problem Decoder', 'Paste any problem', '#/decoder'],
+    ['⚡', 'Signal Trainer', 'Spot the weapon in seconds', '#/trainer'], ['🔬', 'Problem Decoder', 'Paste any problem', '#/decoder'], ['👹', 'Boss Fights', 'Unlabeled problems, your own code', '#/boss'],
   ];
   let index = null;
   const buildIndex = () => (index = [
     ...PAGES.map(([icon, title, sub, href]) => ({ kind: 'Page', icon, title, sub, href, hay: (title + ' ' + sub).toLowerCase() })),
     ...MODES.map(([m, icon, label]) => ({ kind: 'Setting', icon, title: `${label} mode`, sub: m === 'auto' ? 'Theme: follow your system' : `Theme: always ${label.toLowerCase()}`, run: () => DQ.setTheme(m), hay: `theme appearance ${label} mode dark light auto system color`.toLowerCase() })),
     ...DQ.WEAPONS.map((w) => ({ kind: 'Weapon', icon: w.emoji, title: w.name, sub: w.real, href: '#/weapon/' + w.id, hay: [w.name, w.real, w.tagline, ...w.signals].join(' ').toLowerCase() })),
+    ...DQ.BOSSES.map((b) => ({ kind: 'Boss', icon: b.emoji, title: b.title, sub: 'Boss Fight · ' + b.diff, href: '#/boss/' + b.id, hay: ('boss fight ' + b.title + ' ' + b.diff).toLowerCase() })),
     // Missions never index their weapon — that would spoil the "weapon hidden" puzzle.
     ...DQ.MISSIONS.map((m) => ({ kind: 'Mission', icon: P().missions[m.id] ? '✅' : '🎮', title: m.title, sub: `LC ${m.lc} · ${m.diff} · ${DQ.topicOf(m.id)[1]}`, href: '#/mission/' + m.id, hay: [m.title, 'lc ' + m.lc, m.lc, m.diff, DQ.topicOf(m.id)[1]].join(' ').toLowerCase() })),
   ]);
@@ -134,7 +135,7 @@
       sel = Math.min(sel, Math.max(0, results.length - 1));
       let lastKind = '';
       list.replaceChildren(...(results.length ? results.flatMap((r, k) => {
-        const head = r.kind !== lastKind ? el('div', { class: 'pal-group' }, r.kind === 'Continue' ? 'Continue' : r.kind === 'Setting' ? 'Settings' : r.kind + 's') : null;
+        const head = r.kind !== lastKind ? el('div', { class: 'pal-group' }, r.kind === 'Continue' ? 'Continue' : r.kind === 'Setting' ? 'Settings' : r.kind === 'Boss' ? 'Boss Fights' : r.kind + 's') : null;
         lastKind = r.kind;
         return [head, el('a', { class: 'pal-item' + (k === sel ? ' on' : ''), href: r.href || '#', role: 'option', 'aria-selected': k === sel, onmouseenter: () => { sel = k; mark(); }, onclick: (ev) => { if (r.run) { ev.preventDefault(); r.run(); } close(); } },
           el('span', { class: 'pal-icon' }, r.icon), el('span', { class: 'pal-text' }, el('b', { html: hi(r.title) }), el('small', null, r.sub)), el('span', { class: 'pal-go' }, '↵'))];

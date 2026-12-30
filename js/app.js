@@ -46,7 +46,7 @@
     const p = P(), cleared = DQ.cleared(), N = DQ.MISSIONS.length, nxt = DQ.nextMission(), r = DQ.rank(p.xp);
     const fresh = p.xp === 0 && cleared === 0;
     const mastered = DQ.WEAPONS.filter((w) => DQ.mastery(w.id) === 'mastered').length;
-    const flags = p.flags || {};
+    const flags = p.flags || {}, boss = DQ.bossStats();
 
     const hero = fresh
       ? el('section', { class: 'hero' },
@@ -82,6 +82,8 @@
       [cleared >= 1, '🎮', 'Clear your first mission', 'Two Sum teaches the 📡 Radar', '#/mission/two-sum'],
       [p.trainer.best >= 5, '⚡', 'Hit a 5-streak in the Signal Trainer', `Best so far: ${p.trainer.best}`, '#/trainer'],
       [mastered >= 5, '🗡️', 'Master 5 weapons', `${mastered}/5 · clearing a mission masters its weapon`, '#/missions'],
+      [boss.beaten >= 1, '👹', 'Beat your first boss', 'An unlabeled problem, solved with your own code', '#/boss'],
+      [boss.clean >= 5, '🥇', 'Beat 5 bosses with no hints', `${boss.clean}/5 · this is the real test`, '#/boss'],
       [cleared === N, '👑', 'Clear every mission', `${cleared}/${N} cleared`, '#/missions'],
     ];
     const questList = el('div', { class: 'quests' }, quests.map(([done, e, t, d, href]) => el('a', { class: 'quest' + (done ? ' done' : ''), href },
@@ -485,8 +487,14 @@
         return stepShell(s, i, DQ.mountViz(s.viz, s.input), foot);
       }
       if (s.type === 'code') {
-        foot.append(contBtn(onNext), hint('↵', 'to continue'));
-        return stepShell(s, i, DQ.codeBlock(s.code), foot);
+        const spec = DQ.TESTS[m.id];
+        let paid = !!(P().coded || {})[m.id];
+        const solution = el('details', { class: 'solution' }, el('summary', null, 'Show the solution'), DQ.codeBlock(s.code));
+        const bench = DQ.workbench({ id: 'mission-' + m.id, starter: DQ.missionStarter(s.code, spec), spec, refJs: s.code.javascript, onPass: () => {
+          if (!paid && !solution.open) { paid = true; P().coded = Object.assign({}, P().coded, { [m.id]: true }); DQ.save(); gain(30, bench); }
+        } });
+        foot.append(contBtn(onNext));
+        return stepShell({ ...s, q: 'Your turn. Turn the plan into code and run it. Solving it before opening the solution earns 30 XP.' }, i, bench, solution, foot);
       }
     }
 
@@ -521,7 +529,7 @@
         const b = list[+e.key - 1];
         if (b && !b.disabled) { b.click(); e.preventDefault(); }
       } else if (e.key === 'Enter') {
-        const b = active.querySelector('.step-foot .btn');
+        const b = active.querySelector(':scope > .step-foot .btn');
         if (b) { b.click(); e.preventDefault(); }
       }
     };
@@ -714,8 +722,9 @@
   // ───────── router
   const routes = [
     [/^#?\/?$/, home], [/^#\/mindset$/, mindset], [/^#\/arsenal$/, arsenal], [/^#\/weapon\/([\w-]+)$/, weapon],
-    [/^#\/missions$/, missions], [/^#\/mission\/([\w-]+)$/, mission], [/^#\/trainer$/, trainer], [/^#\/decoder$/, decoder],
+    [/^#\/missions$/, missions], [/^#\/mission\/([\w-]+)$/, mission], [/^#\/trainer$/, trainer], [/^#\/decoder$/, decoder], ...DQ.pages,
   ];
+  DQ.ui = { wchip, diffBadge, notFound };
   function route() {
     DQ.cleanup.forEach((f) => f());
     DQ.cleanup = [];
@@ -735,6 +744,6 @@
     DQ.updateXP();
   }
   window.addEventListener('hashchange', route);
-  route();
   DQ.route = route;
+  route();
 })();

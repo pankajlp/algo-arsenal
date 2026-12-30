@@ -1,0 +1,40 @@
+// Tests for every mission. Used by "write it yourself" and by tools/verify.mjs.
+// fn / cls = what to call; args / ret = types that need building (tree, graph, cycle); cmp = 'any' when order doesn't matter.
+(function () {
+  const t = (args, want) => ({ args, want });
+  DQ.TESTS = {
+    'two-sum': { fn: 'twoSum', cmp: 'any', cases: [t([[2, 7, 11, 15], 9], [0, 1]), t([[3, 2, 4], 6], [1, 2]), t([[3, 3], 6], [0, 1]), t([[-3, 4, 90, 3], 0], [0, 3])] },
+    'valid-parentheses': { fn: 'isValid', cases: [t(['()[]{}'], true), t(['(]'], false), t(['([)]'], false), t(['(('], false), t([']'], false), t(['{[]}'], true)] },
+    stock: { fn: 'maxProfit', cases: [t([[7, 1, 5, 3, 6, 4]], 5), t([[7, 6, 4, 3, 1]], 0), t([[2, 4, 1]], 2), t([[5]], 0)] },
+    'two-sum-ii': { fn: 'twoSum', cases: [t([[1, 3, 4, 6, 8, 11], 10], [3, 4]), t([[2, 7, 11, 15], 9], [1, 2]), t([[-1, 0], -1], [1, 2]), t([[2, 3, 4], 6], [1, 3])] },
+    'longest-substring': { fn: 'lengthOfLongestSubstring', cases: [t(['abcabcbb'], 3), t(['bbbbb'], 1), t(['pwwkew'], 3), t([''], 0), t(['abba'], 2)] },
+    koko: { fn: 'minEatingSpeed', cases: [t([[3, 6, 7, 11], 8], 4), t([[30, 11, 23, 4, 20], 5], 30), t([[30, 11, 23, 4, 20], 6], 23), t([[1000000000], 2], 500000000)] },
+    'climbing-stairs': { fn: 'climbStairs', cases: [t([1], 1), t([2], 2), t([3], 3), t([45], 1836311903)] },
+    'house-robber': { fn: 'rob', cases: [t([[2, 7, 9, 3, 1]], 12), t([[5, 9, 5]], 10), t([[4]], 4), t([[2, 1, 1, 2]], 4)] },
+    islands: { fn: 'numIslands', cases: [t([[['1', '1', '0', '0', '0'], ['1', '1', '0', '0', '0'], ['0', '0', '1', '0', '0'], ['0', '0', '0', '1', '1']]], 3), t([[['0']]], 0), t([[['1', '0'], ['0', '1']]], 2), t([[['1', '1'], ['1', '1']]], 1)] },
+    subsets: { fn: 'subsets', cmp: 'deep-any', cases: [t([[1, 2, 3]], [[], [1], [2], [1, 2], [3], [1, 3], [2, 3], [1, 2, 3]]), t([[0]], [[], [0]])] },
+    cycle: { fn: 'hasCycle', args: ['cycle'], cases: [t([[[3, 2, 0, -4], 1]], true), t([[[1, 2], 0]], true), t([[[1], -1]], false), t([[[], -1]], false), t([[[1, 2, 3, 4], -1]], false)] },
+    'daily-temps': { fn: 'dailyTemperatures', cases: [t([[73, 74, 75, 71, 69, 72, 76, 73]], [1, 1, 4, 2, 1, 1, 0, 0]), t([[30, 40, 50, 60]], [1, 1, 1, 0]), t([[60, 50, 40]], [0, 0, 0]), t([[50, 50, 51]], [2, 1, 0])] },
+    'kth-largest': { fn: 'findKthLargest', cases: [t([[3, 2, 1, 5, 6, 4], 2], 5), t([[3, 2, 3, 1, 2, 4, 5, 5, 6], 4], 4), t([[1], 1], 1), t([[-1, -2], 2], -2)] },
+    'subarray-sum-k': { fn: 'subarraySum', cases: [t([[1, 2, 3], 3], 2), t([[1, 1, 1], 2], 2), t([[1, -1, 0], 0], 3), t([[1], 0], 0)] },
+    'clone-graph': { fn: 'cloneGraph', args: ['graph'], ret: 'graph', cases: [t([[[2, 4], [1, 3], [2, 4], [1, 3]]], [[2, 4], [1, 3], [2, 4], [1, 3]]), t([[[]]], [[]]), t([[]], [])] },
+    'rotting-oranges': { fn: 'orangesRotting', cases: [t([[[2, 1, 1], [1, 1, 0], [0, 1, 1]]], 4), t([[[2, 1, 1], [0, 1, 1], [1, 0, 1]]], -1), t([[[0, 2]]], 0), t([[[0]]], 0), t([[[1]]], -1)] },
+    'course-schedule': { fn: 'canFinish', cases: [t([2, [[1, 0]]], true), t([2, [[1, 0], [0, 1]]], false), t([1, [[0, 0]]], false), t([4, [[1, 0], [2, 0], [3, 1], [3, 2]]], true), t([3, []], true)] },
+    'redundant-connection': { fn: 'findRedundantConnection', cases: [t([[[1, 2], [1, 3], [2, 3]]], [2, 3]), t([[[1, 2], [2, 3], [3, 4], [1, 4], [1, 5]]], [1, 4])] },
+    'network-delay': { fn: 'networkDelayTime', cases: [t([[[2, 1, 1], [2, 3, 1], [3, 4, 1]], 4, 2], 2), t([[[1, 2, 1]], 2, 1], 1), t([[[1, 2, 1]], 2, 2], -1), t([[[1, 2, 4], [1, 3, 1], [3, 2, 2]], 3, 1], 3)] },
+    'implement-trie': { cls: 'Trie', cases: [t([['insert', 'apple'], ['search', 'apple'], ['search', 'app'], ['startsWith', 'app'], ['insert', 'app'], ['search', 'app'], ['startsWith', 'b']], [null, true, false, true, null, true, false])] },
+    'add-search-words': { cls: 'WordDictionary', cases: [t([['addWord', 'bad'], ['addWord', 'dad'], ['addWord', 'mad'], ['search', 'pad'], ['search', 'bad'], ['search', '.ad'], ['search', 'b..'], ['search', 'b.'], ['search', '....']], [null, null, null, false, true, true, true, false, false])] },
+    'merge-intervals': { fn: 'merge', cases: [t([[[1, 3], [2, 6], [8, 10], [15, 18]]], [[1, 6], [8, 10], [15, 18]]), t([[[1, 4], [4, 5]]], [[1, 5]]), t([[[1, 10], [2, 3]]], [[1, 10]]), t([[[8, 10], [1, 3], [15, 18], [2, 6]]], [[1, 6], [8, 10], [15, 18]])] },
+    'insert-interval': { fn: 'insert', cases: [t([[[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], [4, 8]], [[1, 2], [3, 10], [12, 16]]), t([[], [5, 7]], [[5, 7]]), t([[[1, 5]], [6, 8]], [[1, 5], [6, 8]]), t([[[3, 5]], [1, 2]], [[1, 2], [3, 5]])] },
+    'non-overlapping': { fn: 'eraseOverlapIntervals', cases: [t([[[1, 2], [2, 3], [3, 4], [1, 3]]], 1), t([[[1, 2], [1, 2], [1, 2]]], 2), t([[[1, 100], [2, 3], [4, 5]]], 1), t([[[1, 2]]], 0)] },
+    'max-depth': { fn: 'maxDepth', args: ['tree'], cases: [t([[3, 9, 20, null, null, 15, 7]], 3), t([[1, null, 2]], 2), t([[]], 0)] },
+    'invert-tree': { fn: 'invertTree', args: ['tree'], ret: 'tree', cases: [t([[4, 2, 7, 1, 3, 6, 9]], [4, 7, 2, 9, 6, 3, 1]), t([[1, 2]], [1, null, 2]), t([[]], [])] },
+    'level-order': { fn: 'levelOrder', args: ['tree'], cases: [t([[3, 9, 20, null, null, 15, 7]], [[3], [9, 20], [15, 7]]), t([[1]], [[1]]), t([[]], [])] },
+    'validate-bst': { fn: 'isValidBST', args: ['tree'], cases: [t([[2, 1, 3]], true), t([[5, 1, 4, null, null, 3, 6]], false), t([[5, 4, 6, null, null, 3, 7]], false), t([[2, 2, 2]], false)] },
+    'tree-diameter': { fn: 'diameterOfBinaryTree', args: ['tree'], cases: [t([[1, 2, 3, 4, 5]], 3), t([[1, 2]], 1), t([[1]], 0), t([[1, 2, null, 3, 4, 5, null, null, 6]], 4)] },
+    'last-stone': { fn: 'lastStoneWeight', cases: [t([[2, 7, 4, 1, 8, 1]], 1), t([[1]], 1), t([[3, 3]], 0)] },
+    'top-k-frequent': { fn: 'topKFrequent', cmp: 'any', cases: [t([[1, 1, 1, 2, 2, 3], 2], [1, 2]), t([[1], 1], [1]), t([[4, 4, 5, 5, 5, 6], 1], [5])] },
+    'k-closest': { fn: 'kClosest', cmp: 'any', cases: [t([[[1, 3], [-2, 2]], 1], [[-2, 2]]), t([[[3, 3], [5, -1], [-2, 4]], 2], [[3, 3], [-2, 4]])] },
+    'median-stream': { cls: 'MedianFinder', cases: [t([['addNum', 1], ['addNum', 2], ['findMedian'], ['addNum', 3], ['findMedian'], ['addNum', -5], ['findMedian']], [null, null, 1.5, null, 2, null, 1.5])] },
+  };
+})();
